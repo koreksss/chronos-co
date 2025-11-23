@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Создайте аккаунт WATCH. для доступа к эксклюзивным коллекциям часов люкс-сегмента.">
+    <title>Регистрация - WATCH.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Work+Sans&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <script src="../js/theme.js"></script>
+</head>
+<body class="min-h-screen bg-white">
+    <div id="successNotification" class="hidden fixed top-4 left-1/2 transform -translate-x-1/2 z-50">
+        <div class="bg-white rounded-lg shadow-lg px-6 py-3 flex items-center space-x-3 border-2" style="border-color: #092D68;">
+            <i class="fas fa-check-circle text-xl" style="color: #092D68;"></i>
+            <p class="font-['Work_Sans']" style="color: #092D68;">Аккаунт успешно создан!</p>
+        </div>
+    </div>
+
+    <main>
+        <a href="index.html" class="fixed top-6 left-6 z-10 hover:opacity-80 transition-colors">
+            <i class="fas fa-clock text-4xl drop-shadow-lg" style="color: #092D68;" aria-label="Вернуться на главную"></i>
+        </a>
+
+        <div class="flex h-screen">
+            <div class="hidden lg:block w-1/2">
+                <img src="images/WATCH2.png" alt="WATCH Banner" class="w-full h-full object-cover">
+            </div>
+
+            <div class="w-full lg:w-1/2 flex items-center justify-center px-8 bg-white">
+                <div class="w-full max-w-md">
+                    <h2 class="text-4xl font-['Arimo'] font-bold mb-8 text-center" style="color: #092D68;">Создать аккаунт</h2>
+                    <form id="registerForm" class="space-y-6">
+                        <div>
+                            <label class="block font-['Work_Sans'] mb-2" for="username" style="color: #092D68;">Имя пользователя</label>
+                            <input type="text" id="username" required minlength="3"
+                                class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none font-['Work_Sans']" 
+                                style="border-color: #092D68;"
+                                placeholder="Ваше имя">
+                        </div>
+                        <div>
+                            <label class="block font-['Work_Sans'] mb-2" for="email" style="color: #092D68;">Email</label>
+                            <input type="email" id="email" required
+                                class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none font-['Work_Sans']" 
+                                style="border-color: #092D68;"
+                                placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block font-['Work_Sans'] mb-2" for="password" style="color: #092D68;">Пароль</label>
+                            <input type="password" id="password" required minlength="6"
+                                class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none font-['Work_Sans']" 
+                                style="border-color: #092D68;"
+                                placeholder="••••••••">
+                        </div>
+                        <div>
+                            <label class="block font-['Work_Sans'] mb-2" for="confirm-password" style="color: #092D68;">Подтвердите пароль</label>
+                            <input type="password" id="confirm-password" required minlength="6"
+                                class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none font-['Work_Sans']" 
+                                style="border-color: #092D68;"
+                                placeholder="••••••••">
+                        </div>
+                        <button type="submit" 
+                            class="w-full py-3 rounded-lg font-['Arimo'] font-bold text-xl transition-all duration-300 hover:scale-105"
+                            style="background-color: #092D68; color: white;">
+                            Создать аккаунт
+                        </button>
+                    </form>
+                    <p class="mt-6 text-center font-['Work_Sans']" style="color: #092D68;">
+                        Уже есть аккаунт? 
+                        <a href="login.html" class="font-['Arimo'] font-bold hover:opacity-80 transition-colors" style="color: #092D68;">
+                            Войдите здесь
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm-password');
+            let isValid = true;
+            // Валидация имени пользователя
+            if (username.value.length < 3) {
+                isValid = false;
+                username.classList.add('border-red-500');
+            } else {
+                username.classList.remove('border-red-500');
+            }
+            // Валидация email
+            if (!email.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                isValid = false;
+                email.classList.add('border-red-500');
+            } else {
+                email.classList.remove('border-red-500');
+            }
+            // Валидация пароля
+            if (password.value.length < 6) {
+                isValid = false;
+                password.classList.add('border-red-500');
+            } else {
+                password.classList.remove('border-red-500');
+            }
+            // Проверка совпадения паролей
+            if (password.value !== confirmPassword.value) {
+                isValid = false;
+                confirmPassword.classList.add('border-red-500');
+            } else {
+                confirmPassword.classList.remove('border-red-500');
+            }
+            if (isValid) {
+                // Отображение уведомления об успешной регистрации
+                const notification = document.getElementById('successNotification');
+                notification.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    window.location.href = './index.html';  
+                }, 2000);
+            }
+        });
+    </script>
+
+    <footer class="bg-white py-6 mt-auto border-t-2" style="border-color: #092D68;">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-clock text-xl" style="color: #092D68;" aria-label="Логотип"></i>
+                    <span class="font-['Arimo'] font-bold" style="color: #092D68;">WATCH.</span>
+                </div>
+                <div class="text-sm font-['Work_Sans']" style="color: #092D68;">
+                    <p>&copy; 2025 WATCH. Все права защищены.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;" aria-label="Instagram">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;" aria-label="Facebook">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;" aria-label="Twitter">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

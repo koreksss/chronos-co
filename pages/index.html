@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WATCH. - эксклюзивные часы люкс-сегмента. Швейцарские механизмы, премиальные материалы.">
+    <title>Chronos&Co</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Work+Sans&display=swap" rel="stylesheet">
+    <script src="../js/theme.js"></script>
+</head>
+<body class="flex flex-col min-h-screen">
+    <header class="bg-white py-6 shadow-lg">
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-clock text-3xl" style="color: #092D68;" aria-label="Логотип сайта"></i>
+                <a href="index.html" class="text-3xl font-['Arimo'] font-bold tracking-wider" style="color: #092D68;">WATCH.</a>
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors border-b-2 border-transparent hover:border-current" style="color: #092D68;">Главная</a>
+                <a href="login.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors border-b-2 border-transparent hover:border-current" style="color: #092D68;">Войти</a>
+                <a href="register.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors border-b-2 border-transparent hover:border-current" style="color: #092D68;">Регистрация</a>
+                <!-- Кнопка переключения тёмного режима -->
+                    <button id="darkModeToggle" type="button" class="text-xl hover:opacity-80 transition-colors" style="color: #092D68;" aria-label="Переключить тему">
+                        <i class="fas fa-moon"></i>
+                    </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow">
+        <section class="relative h-[600px] w-full mb-16 bg-cover bg-center" style="background-image: url('images/main.png');">
+            <div class="absolute top-1/2 transform -translate-y-1/2 left-16 max-w-lg">
+                <h1 class="text-6xl font-['Arimo'] font-bold text-black mb-4">WATCH.</h1>
+                <p class="text-2xl font-['Work_Sans'] text-black mb-8">Время - роскошь, которой стоит владеть</p>
+            </div>
+            <div class="absolute top-[520px] right-[320px] transform">
+                <a href="#" class="inline-block text-white font-['Arimo'] font-bold text-xl pb-1 border-b-2 border-white transition-all duration-300 hover:scale-105">
+                    Смотреть коллекцию OMEGA
+                </a>
+            </div>
+        </section>
+
+        <!-- Коллекции часов -->
+        <section class="container mx-auto px-6 mb-16">
+            <h2 class="text-4xl font-['Arimo'] font-bold mb-8 text-center" style="color: #092D68;">Эксклюзивные коллекции</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- OMEGA -->
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden border-2" style="border-color: #092D68;">
+                    <div class="transform transition-transform duration-300 group-hover:scale-[1.02]">
+                        <div class="w-full h-56 bg-gray-100 flex items-center justify-center">
+                            <img src="images/OMEGA.png" alt="Omega Collection" class="max-h-48 object-contain">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-['Arimo'] font-bold text-2xl mb-3" style="color: #092D68;">Omega</h3>
+                            <p class="font-['Work_Sans'] mb-4" style="color: #092D68;">Швейцарское совершенство</p>
+                            <a href="#" class="inline-block font-['Arimo'] font-bold hover:opacity-80 transition-colors" style="color: #092D68;">
+                                Подробнее →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- ROLEX -->
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden border-2" style="border-color: #092D68;">
+                    <div class="transform transition-transform duration-300 group-hover:scale-[1.02]">
+                        <div class="w-full h-56 bg-gray-100 flex items-center justify-center">
+                            <img src="images/ROLEX.png" alt="Rolex Collection" class="max-h-48 object-contain">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-['Arimo'] font-bold text-2xl mb-3" style="color: #092D68;">Rolex</h3>
+                            <p class="font-['Work_Sans'] mb-4" style="color: #092D68;">Вечная классика</p>
+                            <a href="#" class="inline-block font-['Arimo'] font-bold hover:opacity-80 transition-colors" style="color: #092D68;">
+                                Подробнее →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- PATEK PHILIPPE -->
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden border-2" style="border-color: #092D68;">
+                    <div class="transform transition-transform duration-300 group-hover:scale-[1.02]">
+                        <div class="w-full h-56 bg-gray-100 flex items-center justify-center">
+                            <img src="images/PATEK PHILIPPE.png" alt="Patek Philippe Collection" class="max-h-48 object-contain">
+                        </div>
+                        <div class="p-6">
+                <h3 class="font-['Arimo'] font-bold text-2xl mb-3" style="color: #092D68;">Patek Philippe</h3>
+                <p class="font-['Work_Sans'] mb-4" style="color: #092D68;">Наследие поколений</p>
+                <a href="#" class="inline-block font-['Arimo'] font-bold hover:opacity-80 transition-colors" style="color: #092D68;">
+                    Подробнее →
+                </a>
+            </div>
+        </div>
+    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white py-6 mt-auto border-t-2" style="border-color: #092D68;">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-clock text-xl" style="color: #092D68;" aria-label="Логотип"></i>
+                    <span class="font-['Arimo'] font-bold" style="color: #092D68;">WATCH.</span>
+                </div>
+                <div class="text-sm font-['Work_Sans']" style="color: #092D68;">
+                    <p>&copy; 2025 WATCH. Все права защищены.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;" aria-label="Instagram">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;" aria-label="Facebook">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;" aria-label="Twitter">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
