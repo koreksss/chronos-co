@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - WATCH.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Work+Sans&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-white">
+    <!-- Хедер как на главной -->
+    <header class="bg-white py-6 shadow-lg">
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-clock text-3xl" style="color: #092D68;"></i>
+                <a href="index.html" class="text-3xl font-['Arimo'] font-bold tracking-wider" style="color: #092D68;">WATCH.</a>
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors" style="color: #092D68;">Главная</a>
+                <a href="login.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors" style="color: #092D68;">Войти</a>
+                <a href="register.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors" style="color: #092D68;">Регистрация</a>
+                <button id="darkModeToggle" class="text-xl hover:opacity-80 transition-colors" style="color: #092D68;">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Заголовок -->
+            <h1 class="text-4xl font-['Arimo'] font-bold mb-8 text-center" style="color: #092D68;">Ваш профиль</h1>
+            
+            <!-- Информация о пользователе -->
+            <div class="bg-white rounded-xl shadow-lg border-2 p-8 mb-8" style="border-color: #092D68;">
+                <div class="flex items-center mb-6">
+                    <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mr-6 border-2" style="border-color: #092D68;">
+                        <i class="fas fa-user text-3xl" style="color: #092D68;"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-['Arimo'] font-bold" id="userName" style="color: #092D68;">Имя пользователя</h2>
+                        <p class="font-['Work_Sans']" id="userEmail" style="color: #666;">email@example.com</p>
+                    </div>
+                </div>
+                
+                <!-- Форма редактирования -->
+                <form class="space-y-6">
+                    <div>
+                        <label class="block font-['Work_Sans'] mb-2" style="color: #092D68;">Имя</label>
+                        <input type="text" id="editName" 
+                            class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
+                            style="border-color: #092D68;"
+                            placeholder="Введите ваше имя">
+                    </div>
+                    
+                    <div>
+                        <label class="block font-['Work_Sans'] mb-2" style="color: #092D68;">Email</label>
+                        <input type="email" id="editEmail" 
+                            class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
+                            style="border-color: #092D68;"
+                            placeholder="your@email.com">
+                    </div>
+                    
+                    <button type="button" onclick="saveProfile()" 
+                        class="w-full py-3 rounded-lg font-['Arimo'] font-bold text-lg transition-all duration-300 hover:scale-105"
+                        style="background-color: #092D68; color: white;">
+                        Сохранить изменения
+                    </button></form>
+            </div>
+            
+            <!-- История заказов -->
+            <div class="bg-white rounded-xl shadow-lg border-2 p-8" style="border-color: #092D68;">
+                <h3 class="text-2xl font-['Arimo'] font-bold mb-6" style="color: #092D68;">История заказов</h3>
+                <div id="orders" class="text-center py-8">
+                    <i class="fas fa-history text-5xl mb-4" style="color: #ccc;"></i>
+                    <p class="font-['Work_Sans'] text-lg mb-4" style="color: #666;">У вас пока нет заказов</p>
+                    <a href="index.html" class="font-['Arimo'] font-bold hover:opacity-80 transition-colors" style="color: #092D68;">
+                        Посмотреть коллекции →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер как на главной -->
+    <footer class="bg-white py-6 mt-auto border-t-2" style="border-color: #092D68;">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-clock text-xl" style="color: #092D68;"></i>
+                    <span class="font-['Arimo'] font-bold" style="color: #092D68;">WATCH.</span>
+                </div>
+                <div class="text-sm font-['Work_Sans']" style="color: #092D68;">
+                    <p>&copy; 2025 WATCH. Все права защищены.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-colors" style="color: #092D68;">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // При загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Получаем данные из формы регистрации/входа
+            // Используем localStorage как простую базу данных
+            
+            // Проверяем, есть ли сохраненный пользователь
+            let savedName = localStorage.getItem('userName');
+            let savedEmail = localStorage.getItem('userEmail');
+            
+            // Если нет сохраненных данных, используем дефолтные
+            if (!savedName) {
+                // Пробуем получить данные из формы регистрации
+                savedName = "Гость";
+                savedEmail = "email@example.com";
+            }
+            
+            // Отображаем данные
+            document.getElementById('userName').textContent = savedName;
+            document.getElementById('userEmail').textContent = savedEmail;
+            document.getElementById('editName').value = savedName;
+            document.getElementById('editEmail').value = savedEmail;
+        });
+        
+        // Сохранение профиля
+        function saveProfile() {
+            const name = document.getElementById('editName').value.trim();
+            const email = document.getElementById('editEmail').value.trim();
+            
+            // Простая валидация
+            if (!name) {
+                alert('Пожалуйста, введите ваше имя');
+                return;
+            }
+            
+            if (!email || !email.includes('@')) {
+                alert('Пожалуйста, введите корректный email');
+                return;
+            }
+            
+            // Сохраняем в localStorage
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
+            
+            // Обновляем отображение
+            document.getElementById('userName').textContent = name;
+            document.getElementById('userEmail').textContent = email;
+            
+            // Показываем уведомление
+            showNotification('Профиль сохранен!');
+        }
+        
+        // Показать уведомление
+        function showNotification(message) {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-white rounded-lg shadow-lg px-6 py-3 flex items-center space-x-3 border-2';
+            notification.style.borderColor = '#092D68';
+            notification.style.zIndex = '1000';
+            
+            notification.innerHTML = `
+                <i class="fas fa-check-circle text-xl" style="color: #092D68;"></i>
+                <p class="font-['Work_Sans']" style="color: #092D68;">${message}</p>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Удаляем через 3 секунды
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Обработчик темы (если есть)
+        const themeToggle = document.getElementById('darkModeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark');
+                // Можно добавить логику сохранения темы
+            });
+        }
+    </script>
+</body>
+</html>

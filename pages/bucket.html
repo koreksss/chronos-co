@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - WATCH.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Work+Sans&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-white">
+    <!-- Хедер -->
+    <header class="bg-white py-6 shadow-lg">
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-clock text-3xl" style="color: #092D68;"></i>
+                <a href="index.html" class="text-3xl font-['Arimo'] font-bold tracking-wider" style="color: #092D68;">WATCH.</a>
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80" style="color: #092D68;">Главная</a>
+                <a href="login.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80" style="color: #092D68;">Войти</a>
+                <a href="register.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80" style="color: #092D68;">Регистрация</a>
+                <a href="cart.html" class="font-['Arimo'] font-bold text-xl border-b-2" style="color: #092D68; border-color: #092D68;">Корзина</a>
+                <button id="darkModeToggle" class="text-xl hover:opacity-80" style="color: #092D68;">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+        <h1 class="text-4xl font-['Arimo'] font-bold mb-8" style="color: #092D68;">Корзина</h1>
+        
+        <!-- Корзина с товарами -->
+        <div id="cartContent" class="bg-white rounded-xl shadow-lg border-2 p-8" style="border-color: #092D68;">
+            <!-- Товар 1 -->
+            <div class="flex items-center justify-between border-b pb-4 mb-4">
+                <div class="w-24 h-24 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <img src="images/OMEGA.png" alt="Omega" class="max-h-20 object-contain">
+                </div>
+                <div class="flex-grow ml-6">
+                    <h3 class="text-2xl font-['Arimo'] font-bold" style="color: #092D68;">Omega Seamaster</h3>
+                    <p class="font-['Work_Sans']" style="color: #666;">Швейцарские часы</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-2xl font-['Arimo'] font-bold" style="color: #092D68;">450 000 ₽</p>
+                </div>
+            </div>
+            
+            <!-- Товар 2 -->
+            <div class="flex items-center justify-between border-b pb-4 mb-4">
+                <div class="w-24 h-24 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <img src="images/ROLEX.png" alt="Rolex" class="max-h-20 object-contain">
+                </div>
+                <div class="flex-grow ml-6">
+                    <h3 class="text-2xl font-['Arimo'] font-bold" style="color: #092D68;">Rolex Submariner</h3>
+                    <p class="font-['Work_Sans']" style="color: #666;">Классические часы</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-2xl font-['Arimo'] font-bold" style="color: #092D68;">600 000 ₽</p>
+                </div>
+            </div>
+
+            <!-- Итого -->
+            <div class="flex justify-between items-center pt-4">
+                <p class="text-xl font-['Work_Sans']" style="color: #092D68;">
+                    Итого: <span class="font-['Arimo'] font-bold">1 050 000 ₽</span>
+                </p>
+                <button id="checkoutBtn" class="px-8 py-3 rounded-lg font-['Arimo'] font-bold text-xl transition-all hover:scale-105"style="background-color: #092D68; color: white;">
+                    Оформить заказ
+                </button>
+            </div>
+        </div>
+
+        <!-- Пустая корзина -->
+        <div id="emptyCart" class="hidden bg-white rounded-xl shadow-lg border-2 p-8 text-center" style="border-color: #092D68;">
+            <i class="fas fa-shopping-cart text-6xl mb-4" style="color: #092D68;"></i>
+            <h3 class="text-2xl font-['Arimo'] font-bold mb-4" style="color: #092D68;">Корзина пуста</h3>
+            <a href="index.html" class="inline-block px-6 py-3 rounded-lg font-['Arimo'] hover:opacity-80 transition-all"
+                style="background-color: #092D68; color: white;">
+                Продолжить покупки
+            </a>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="bg-white py-6 mt-auto border-t-2" style="border-color: #092D68;">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-clock text-xl" style="color: #092D68;"></i>
+                    <span class="font-['Arimo'] font-bold" style="color: #092D68;">WATCH.</span>
+                </div>
+                <div class="text-sm font-['Work_Sans']" style="color: #092D68;">
+                    <p>&copy; 2025 WATCH. Все права защищены.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:opacity-80" style="color: #092D68;">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-80" style="color: #092D68;">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:opacity-80" style="color: #092D68;">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Уведомление -->
+    <div id="orderNotification" class="hidden fixed top-4 right-4 bg-white rounded-lg shadow-xl p-4 flex items-center space-x-3 z-50 border-2" style="border-color: #092D68;">
+        <i class="fas fa-check-circle text-xl" style="color: #092D68;"></i>
+        <p class="font-['Work_Sans']" style="color: #092D68;">Заказ принят!</p>
+    </div>
+
+    <script>
+        // Обработка заказа
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            const notification = document.getElementById('orderNotification');
+            notification.classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('cartContent').classList.add('hidden');
+                document.getElementById('emptyCart').classList.remove('hidden');
+                notification.classList.add('hidden');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
