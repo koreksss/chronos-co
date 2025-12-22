@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Work+Sans&display=swap" rel="stylesheet">
+    <script src="../js/theme.js"></script>
 </head>
 <body class="min-h-screen bg-white">
     <!-- Хедер как на главной -->
@@ -20,7 +21,8 @@
                 <a href="index.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors" style="color: #092D68;">Главная</a>
                 <a href="login.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors" style="color: #092D68;">Войти</a>
                 <a href="register.html" class="font-['Arimo'] font-bold text-xl hover:opacity-80 transition-colors" style="color: #092D68;">Регистрация</a>
-                <button id="darkModeToggle" class="text-xl hover:opacity-80 transition-colors" style="color: #092D68;">
+                         <!-- Кнопка переключения тёмного режима -->
+                <button id="darkModeToggle" type="button" class="text-xl hover:opacity-80 transition-colors" style="color: #092D68;" aria-label="Переключить тему">
                     <i class="fas fa-moon"></i>
                 </button>
             </div>
@@ -175,19 +177,16 @@
             `;
             
             document.body.appendChild(notification);
-            
-            // Удаляем через 3 секунды
+
             setTimeout(() => {
                 notification.remove();
             }, 3000);
         }
         
-        // Обработчик темы (если есть)
         const themeToggle = document.getElementById('darkModeToggle');
         if (themeToggle) {
             themeToggle.addEventListener('click', function() {
                 document.body.classList.toggle('dark');
-                // Можно добавить логику сохранения темы
             });
         }
     </script>
